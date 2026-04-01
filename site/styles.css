@@ -393,6 +393,16 @@ p {
   opacity: 0.7;
 }
 
+.nav__logo-img { height: 32px; width: auto; display: block; transition: opacity 0.4s ease; }
+.nav__logo-img--color { display: none; }
+.nav__logo-img--white { display: block; }
+.nav.scrolled .nav__logo-img--white { display: none; }
+.nav.scrolled .nav__logo-img--color { display: block; }
+.nav--interior .nav__logo-img--white { display: block; }
+.nav--interior .nav__logo-img--color { display: none; }
+.nav--interior.scrolled .nav__logo-img--white { display: none; }
+.nav--interior.scrolled .nav__logo-img--color { display: block; }
+
 .nav.scrolled .nav__logo { color: var(--navy); }
 
 .nav__links {

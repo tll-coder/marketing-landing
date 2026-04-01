@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Competitive STEM Accelerator — The Learning Lab</title>
+  <meta name="description" content="An ICPC World Finalist and ex-Robinhood engineer coaches your student 1-on-1 in competitive STEM. USACO, AIME, Science Fairs, and portfolio projects. Only 10 students per cohort. Tri-Valley, CA.">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <meta property="og:title" content="Competitive STEM Accelerator — The Learning Lab">
+  <meta property="og:description" content="Your kid loves STEM. We turn that spark into something colleges can't ignore. Private coaching from an ICPC World Finalist in San Ramon, CA.">
+  <meta property="og:image" content="assets/og-image.png">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Competitive STEM Accelerator — The Learning Lab">
+  <meta name="twitter:description" content="Your kid loves STEM. We turn that spark into something colleges can't ignore.">
+  <meta name="twitter:image" content="assets/og-image.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=Inter:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* ===== STEM Accelerator Landing Page ===== */
+
+    /* --- Nav logo images --- */
+    .nav__logo-img { height: 32px; width: auto; display: block; transition: opacity 0.4s ease; }
+    .nav__logo-img--color { display: none; }
+    .nav__logo-img--white { display: block; }
+    .nav.scrolled .nav__logo-img--white { display: none; }
+    .nav.scrolled .nav__logo-img--color { display: block; }
+
+    /* --- SVG Icon base --- */
+    .icon-svg { width: 24px; height: 24px; flex-shrink: 0; }
+    .icon-svg--sm { width: 18px; height: 18px; }
+    .icon-svg--gold { color: var(--gold); }
+    .icon-svg--white { color: var(--white); }
+
+    /* --- Hero --- */
+    .stem-hero {
+      position: relative;
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      background: var(--charcoal);
+      overflow: hidden;
+    }
+    .stem-hero__bg { position: absolute; inset: 0; z-index: 1; }
+    .stem-hero__bg img { width: 100%; height: 100%; object-fit: cover; }
+    .stem-hero__overlay {
+      position: absolute; inset: 0; z-index: 2;
+      background: linear-gradient(135deg, rgba(10,20,35,0.92) 0%, rgba(15,43,76,0.8) 50%, rgba(15,43,76,0.65) 100%);
+    }
+    .stem-hero__content {
+      position: relative; z-index: 3;
+      max-width: var(--container-max); margin: 0 auto;
+      padding: 140px var(--grid-margin) 80px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;
+    }
+    .stem-hero__text h1 {
+      color: var(--white); font-size: clamp(36px,4.5vw,60px); line-height: 1.1;
+      margin-bottom: 24px; text-shadow: 0 2px 20px rgba(0,0,0,0.4);
+    }
+    .stem-hero__text h1 em { font-style: italic; color: var(--gold); }
+    .stem-hero__subtitle {
+      color: rgba(255,255,255,0.85); font-size: 20px; line-height: 1.6;
+      margin-bottom: 32px; max-width: 480px;
+    }
+    .stem-hero__proof {
+      display: flex; flex-wrap: wrap; gap: 32px; margin-top: 40px;
+      padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.12);
+    }
+    .stem-hero__proof-item { display: flex; flex-direction: column; }
+    .stem-hero__proof-number {
+      font-family: var(--font-serif); font-size: 36px; color: var(--gold);
+      line-height: 1; margin-bottom: 4px;
+    }
+    .stem-hero__proof-label {
+      font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.5);
+      letter-spacing: 0.3px; max-width: 120px; line-height: 1.4;
+    }
+    .stem-hero__image { position: relative; }
+    .stem-hero__image img {
+      width: 100%; aspect-ratio: 3/4; object-fit: cover;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.4);
+    }
+    .stem-hero__image-caption {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: linear-gradient(0deg, rgba(15,43,76,0.95) 0%, transparent 100%);
+      padding: 40px 24px 20px; font-size: 14px; color: rgba(255,255,255,0.7); line-height: 1.5;
+    }
+    .stem-hero__image-caption strong { display: block; color: var(--white); font-size: 16px; margin-bottom: 2px; }
+    @media (max-width: 900px) {
+      .stem-hero__content { grid-template-columns: 1fr; padding-top: 120px; }
+      .stem-hero__image { display: none; }
+    }
+
+    /* --- Diff carousel --- */
+    .diff-carousel { position: relative; margin-top: 56px; max-width: 800px; margin-left: auto; margin-right: auto; }
+    .diff-carousel__viewport { overflow: hidden; }
+    .diff-carousel__track {
+      display: flex; transition: transform 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+    .diff-card {
+      flex: 0 0 100%; min-width: 0; padding: 0 16px; box-sizing: border-box;
+    }
+    .diff-card__inner {
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+      overflow: hidden; display: grid; grid-template-columns: 220px 1fr; min-height: 260px;
+      transition: border-color 0.4s ease;
+    }
+    .diff-card.active .diff-card__inner { border-color: rgba(196,148,61,0.4); }
+    .diff-card__photo {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .diff-card__body { padding: 36px 32px; display: flex; flex-direction: column; justify-content: center; }
+    .diff-card h4 { font-family: var(--font-sans); font-size: 20px; font-weight: 600; color: var(--white); margin-bottom: 12px; line-height: 1.3; }
+    .diff-card p { font-size: 15px; color: rgba(255,255,255,0.65); line-height: 1.65; margin-bottom: 0; }
+
+    .diff-carousel__nav {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      width: 44px; height: 44px; border-radius: 50%;
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+      color: var(--white); cursor: pointer; display: flex;
+      align-items: center; justify-content: center; transition: all 0.3s ease; z-index: 2;
+    }
+    .diff-carousel__nav:hover { background: rgba(255,255,255,0.15); border-color: rgba(255,255,255,0.3); }
+    .diff-carousel__nav--prev { left: -56px; }
+    .diff-carousel__nav--next { right: -56px; }
+
+    .diff-dots { display: flex; justify-content: center; gap: 10px; margin-top: 28px; }
+    .diff-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      border: 1.5px solid rgba(255,255,255,0.3); background: transparent;
+      cursor: pointer; transition: all 0.3s ease; padding: 0;
+    }
+    .diff-dot.active { background: var(--gold); border-color: var(--gold); }
+
+    .diff-card__counter {
+      font-family: var(--font-sans); font-size: 12px; font-weight: 600;
+      letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 12px;
+    }
+
+    body.brochure-mode .diff-card__inner { border-radius: 20px; background: rgba(255,255,255,0.1); }
+    body.brochure-mode .diff-card__photo { border-radius: 20px 0 0 20px; }
+    body.brochure-mode .diff-carousel__nav { border-radius: 50%; }
+
+    @media (max-width: 768px) {
+      .diff-carousel__nav--prev { left: -4px; background: rgba(15,43,76,0.8); }
+      .diff-carousel__nav--next { right: -4px; background: rgba(15,43,76,0.8); }
+      .diff-card__inner { grid-template-columns: 1fr; }
+      .diff-card__photo { height: 200px; }
+      .diff-card__body { padding: 24px 20px; }
+      .diff-card { padding: 0 8px; }
+    }
+
+    /* --- Jerry story --- */
+    .jerry-story { padding: var(--section-pad) 0; background: var(--warm-white); }
+    .jerry-story__inner { display: grid; grid-template-columns: 40fr 60fr; gap: 64px; align-items: start; }
+    .jerry-story__photo-stack { position: relative; }
+    .jerry-story__photo-stack img:first-child { width: 100%; aspect-ratio: 4/5; object-fit: cover; }
+    .jerry-story__photo-stack img:last-child {
+      position: absolute; bottom: -32px; right: -32px; width: 55%;
+      aspect-ratio: 4/3; object-fit: cover;
+      border: 4px solid var(--warm-white); box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+    }
+    .jerry-story__credentials { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 32px; }
+    .credential-tag {
+      font-family: var(--font-sans); font-size: 13px; font-weight: 600; letter-spacing: 0.5px;
+      padding: 8px 16px; background: var(--ivory); color: var(--navy); border-left: 3px solid var(--gold);
+    }
+    .jerry-story__mathcounts { background: var(--navy); padding: 28px 32px; margin-top: 32px; }
+    .jerry-story__mathcounts p { color: rgba(255,255,255,0.8); font-size: 16px; line-height: 1.65; margin-bottom: 0; }
+    .jerry-story__mathcounts strong { color: var(--gold); }
+    @media (max-width: 900px) {
+      .jerry-story__inner { grid-template-columns: 1fr; }
+      .jerry-story__photo-stack img:last-child { right: 0; bottom: -20px; }
+    }
+
+    /* --- Pathway cards --- */
+    .pathway-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 48px; }
+    .pathway-card {
+      background: var(--white); border-top: 4px solid var(--gold); padding: 40px 36px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .pathway-card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(0,0,0,0.08); }
+    .pathway-card__label { font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+    .pathway-card__title { font-family: var(--font-serif); font-size: 26px; color: var(--navy); margin-bottom: 8px; line-height: 1.2; }
+    .pathway-card__subtitle { font-style: italic; color: var(--slate); font-size: 16px; margin-bottom: 20px; line-height: 1.5; }
+    .pathway-card ul { list-style: none; padding: 0; margin: 0; }
+    .pathway-card li {
+      font-size: 15px; color: var(--ink); padding: 8px 0 8px 24px; position: relative;
+      border-bottom: 1px solid var(--ivory);
+    }
+    .pathway-card li:last-child { border-bottom: none; }
+    .pathway-card li::before { content: '>'; position: absolute; left: 0; color: var(--gold); font-weight: 700; font-family: var(--font-sans); }
+    @media (max-width: 768px) { .pathway-cards { grid-template-columns: 1fr; } }
+
+    /* --- Outcomes --- */
+    .outcomes-split { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .outcome-list { display: grid; grid-template-columns: 1fr; gap: 0; }
+    .outcome-item { display: flex; align-items: flex-start; gap: 14px; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .outcome-text { font-size: 16px; color: rgba(255,255,255,0.8); line-height: 1.5; }
+    .outcome-text strong { color: var(--white); font-weight: 600; }
+    .outcomes-photo { width: 100%; aspect-ratio: 4/3; object-fit: cover; box-shadow: 0 16px 48px rgba(0,0,0,0.3); }
+    @media (max-width: 900px) {
+      .outcomes-split { grid-template-columns: 1fr; }
+      .outcomes-photo { order: -1; }
+    }
+
+    /* --- Logistics bar --- */
+    .logistics {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px;
+      padding: 48px 0; border-top: 1px solid var(--mist); border-bottom: 1px solid var(--mist); margin: 48px 0;
+    }
+    .logistics__item { text-align: center; }
+    .logistics__icon { margin-bottom: 12px; display: flex; justify-content: center; }
+    .logistics__label { font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+    .logistics__value { font-size: 16px; color: var(--ink); line-height: 1.5; }
+    .logistics__value strong { display: block; font-size: 20px; font-weight: 600; color: var(--navy); }
+    @media (max-width: 768px) { .logistics { grid-template-columns: 1fr 1fr; gap: 32px 16px; } }
+    @media (max-width: 480px) { .logistics { grid-template-columns: 1fr; } }
+
+    /* ===== THEME TOGGLE ===== */
+    .theme-toggle {
+      position: fixed; bottom: 24px; right: 24px; z-index: 9999;
+      display: flex; align-items: center; gap: 0;
+      background: var(--white); border: 1.5px solid var(--mist);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.12); overflow: hidden;
+      font-family: var(--font-sans); font-size: 13px; font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+    .theme-toggle__btn {
+      padding: 12px 20px; border: none; background: transparent; cursor: pointer;
+      color: var(--slate); transition: all 0.3s ease; white-space: nowrap;
+      font-family: inherit; font-size: inherit; font-weight: inherit; letter-spacing: inherit;
+    }
+    .theme-toggle__btn.active {
+      background: var(--navy); color: var(--white);
+    }
+
+    /* ===== BROCHURE MODE ===== */
+    body.brochure-mode {
+      --navy: #3B6FA0;
+      --navy-light: #4A83B8;
+      --gold: #E8965A;
+      --gold-dark: #D4803E;
+      --gold-light: #F0A86E;
+      --charcoal: #2A4A6B;
+      --charcoal-light: #345880;
+      --warm-white: #F4F8FC;
+      --ivory: #E8F0F8;
+      --mist: #C8D8E8;
+      --font-serif: 'Nunito', -apple-system, sans-serif;
+      --font-sans: 'Nunito', -apple-system, sans-serif;
+      font-family: 'Nunito', sans-serif;
+    }
+
+    body.brochure-mode .nav,
+    body.brochure-mode .nav--interior { background: #3B6FA0; }
+    body.brochure-mode .nav.scrolled { background: rgba(244,248,252,0.97); }
+    body.brochure-mode .nav.scrolled .nav__logo { color: #3B6FA0; }
+    body.brochure-mode .nav.scrolled .nav__link { color: #5A7A9A; }
+    body.brochure-mode .nav.scrolled .nav__link:hover { color: #3B6FA0; }
+    body.brochure-mode .nav__cta { background: #E8965A; border-radius: 24px; }
+    body.brochure-mode .nav__cta:hover { background: #D4803E; }
+
+    body.brochure-mode h1, body.brochure-mode h2, body.brochure-mode h3, body.brochure-mode h4 {
+      font-family: 'Nunito', sans-serif; font-weight: 800;
+    }
+    body.brochure-mode .stem-hero__text h1 { font-weight: 800; letter-spacing: -0.5px; }
+    body.brochure-mode .stem-hero__text h1 em { color: #F0A86E; font-style: normal; }
+    body.brochure-mode .stem-hero__overlay {
+      background: linear-gradient(135deg, rgba(42,74,107,0.9) 0%, rgba(59,111,160,0.75) 50%, rgba(59,111,160,0.6) 100%);
+    }
+
+    body.brochure-mode .btn { border-radius: 24px; }
+    body.brochure-mode .btn--gold { background: #E8965A; }
+    body.brochure-mode .btn--gold:hover { background: #D4803E; }
+    body.brochure-mode .btn--outline-white { border-radius: 24px; border-color: rgba(255,255,255,0.5); }
+
+    body.brochure-mode .card, body.brochure-mode .pathway-card,
+    body.brochure-mode .credential-tag, body.brochure-mode .jerry-story__mathcounts,
+    body.brochure-mode .diff-icon, body.brochure-mode .theme-toggle {
+      border-radius: 16px;
+    }
+    body.brochure-mode .stem-hero__image img { border-radius: 20px; }
+    body.brochure-mode .jerry-story__photo-stack img { border-radius: 16px; }
+    body.brochure-mode .outcomes-photo { border-radius: 16px; }
+    body.brochure-mode table { border-radius: 12px; overflow: hidden; }
+
+    body.brochure-mode .label::before { background: #E8965A; border-radius: 2px; }
+
+    body.brochure-mode .diff-icon { background: rgba(255,255,255,0.12); border-radius: 16px; }
+
+    body.brochure-mode .pathway-card { border-top: 4px solid #E8965A; border-radius: 16px; }
+    body.brochure-mode .credential-tag { border-left: 3px solid #E8965A; border-radius: 8px; }
+
+    body.brochure-mode .full-cta__overlay { background: rgba(59,111,160,0.8); }
+
+    body.brochure-mode .section--navy { background: #3B6FA0; }
+    body.brochure-mode .section--dark { background: #2A4A6B; }
+
+    body.brochure-mode .jerry-story__mathcounts { background: #3B6FA0; border-radius: 16px; }
+
+    body.brochure-mode .footer { background: #2A4A6B; }
+
+    /* Brochure mode: decorative background circles */
+    body.brochure-mode .jerry-story { position: relative; overflow: hidden; }
+    body.brochure-mode .jerry-story::before,
+    body.brochure-mode .jerry-story::after {
+      content: ''; position: absolute; border-radius: 50%; background: #D6E4F0; opacity: 0.4; z-index: 0; pointer-events: none;
+    }
+    body.brochure-mode .jerry-story::before { width: 300px; height: 300px; top: -80px; right: -60px; }
+    body.brochure-mode .jerry-story::after { width: 200px; height: 200px; bottom: -40px; left: -40px; }
+    body.brochure-mode .jerry-story .container { position: relative; z-index: 1; }
+
+    body.brochure-mode .section--white { position: relative; overflow: hidden; }
+    body.brochure-mode .section--white::before {
+      content: ''; position: absolute; border-radius: 50%; background: #D6E4F0; opacity: 0.3;
+      width: 250px; height: 250px; top: 40px; left: -80px; z-index: 0; pointer-events: none;
+    }
+    body.brochure-mode .section--white .container { position: relative; z-index: 1; }
+
+    body.brochure-mode .theme-toggle {
+      background: #F4F8FC; border-color: #C8D8E8;
+    }
+    body.brochure-mode .theme-toggle__btn.active {
+      background: #3B6FA0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== NAVIGATION ========== -->
+  <nav class="nav nav--interior" id="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">
+        <img src="assets/logo-white.png" alt="The Learning Lab" class="nav__logo-img nav__logo-img--white">
+        <img src="assets/logo.png" alt="The Learning Lab" class="nav__logo-img nav__logo-img--color">
+      </a>
+      <ul class="nav__links">
+        <li><a href="programs.html" class="nav__link">Programs</a></li>
+        <li><a href="results.html" class="nav__link">Results</a></li>
+        <li><a href="our-story.html" class="nav__link">Our Story</a></li>
+        <li><a href="index.html#events" class="nav__link">Events</a></li>
+        <li><a href="#" class="nav__link">中文</a></li>
+        <li><a href="get-started.html" class="nav__cta nav__cta--desktop">Schedule a Free Consultation</a></li>
+      </ul>
+      <button class="nav__hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="programs.html">Programs</a>
+    <a href="results.html">Results</a>
+    <a href="our-story.html">Our Story</a>
+    <a href="index.html#events">Events</a>
+    <a href="#">中文</a>
+    <a href="get-started.html" class="btn btn--gold">Schedule a Free Consultation</a>
+  </div>
+
+  <!-- ========== HERO ========== -->
+  <section class="stem-hero">
+    <div class="stem-hero__bg">
+      <img src="assets/Photos/Best of Photos/USACO Class Dec2024-12.jpg" alt="Jerry Li teaching competitive programming at the whiteboard">
+    </div>
+    <div class="stem-hero__overlay"></div>
+    <div class="stem-hero__content">
+      <div class="stem-hero__text">
+        <div class="label label--gold">The Learning Lab &middot; Competitive STEM Accelerator</div>
+        <h1>Your kid loves STEM.<br>We turn that spark into something <em>colleges can't&nbsp;ignore.</em></h1>
+        <p class="stem-hero__subtitle">Private coaching from an ICPC World Finalist, ex-Robinhood engineer, and UPenn learning scientist. 10 students max. Real competition wins, real&nbsp;portfolios.</p>
+        <div class="btn-group">
+          <a href="get-started.html" class="btn btn--gold">Schedule a Free Consultation</a>
+          <a href="#jerry" class="btn btn--outline-white">Meet Coach Jerry</a>
+        </div>
+        <div class="stem-hero__proof">
+          <div class="stem-hero__proof-item">
+            <div class="stem-hero__proof-number">12+</div>
+            <div class="stem-hero__proof-label">Years coaching STEM students</div>
+          </div>
+          <div class="stem-hero__proof-item">
+            <div class="stem-hero__proof-number">10</div>
+            <div class="stem-hero__proof-label">Max students per cohort</div>
+          </div>
+          <div class="stem-hero__proof-item">
+            <div class="stem-hero__proof-number">5x</div>
+            <div class="stem-hero__proof-label">AIME Qualifier (Jerry)</div>
+          </div>
+          <div class="stem-hero__proof-item">
+            <div class="stem-hero__proof-number">100%</div>
+            <div class="stem-hero__proof-label">Students build portfolio projects</div>
+          </div>
+        </div>
+      </div>
+      <div class="stem-hero__image">
+        <img src="assets/Photos/Robotics Class_July2024-26.jpg" alt="Jerry Li coaching students hands-on with a robotics project">
+        <div class="stem-hero__image-caption">
+          <strong>Jerry Li</strong>
+          ICPC World Finalist &middot; Ex-Robinhood &amp; Facebook &middot; UPenn M.S.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== WHAT MAKES THIS DIFFERENT ========== -->
+  <section class="section section--navy">
+    <div class="container">
+      <div class="text-center reveal">
+        <div class="label label--white-solid" style="justify-content:center;">Why Families Choose This Program</div>
+        <h2 style="color:var(--white);">This isn't a coding class.<br>It's a competitive&nbsp;edge.</h2>
+        <p class="subtitle mx-auto" style="max-width:600px; color:rgba(255,255,255,0.6); margin-top:16px;">Most STEM programs teach skills. Jerry builds competitors. Here's what separates the Competitive STEM Accelerator from everything&nbsp;else.</p>
+      </div>
+
+      <div class="diff-carousel reveal" id="diffCarousel">
+        <button class="diff-carousel__nav diff-carousel__nav--prev" id="diffPrev" aria-label="Previous">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button class="diff-carousel__nav diff-carousel__nav--next" id="diffNext" aria-label="Next">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg>
+        </button>
+        <div class="diff-carousel__viewport">
+        <div class="diff-carousel__track" id="diffTrack">
+          <div class="diff-card active">
+            <div class="diff-card__inner">
+              <img class="diff-card__photo" src="assets/Photos/Best of Photos/USACO Class Dec2024-12.jpg" alt="Jerry teaching competitive programming at the whiteboard">
+              <div class="diff-card__body">
+                <div class="diff-card__counter">01 / 04</div>
+                <h4>Competed at the Highest&nbsp;Level</h4>
+                <p>ICPC World Finalist (top ~120 globally), 5x AIME qualifier, USA(J)MO qualifier, and USACO Gold. Jerry doesn't just teach competitive STEM &mdash; he's lived&nbsp;it.</p>
+              </div>
+            </div>
+          </div>
+          <div class="diff-card">
+            <div class="diff-card__inner">
+              <img class="diff-card__photo" src="assets/Photos/Best of Photos/Jerry STEM Coaching-8.jpg" alt="Jerry coaching a student one-on-one">
+              <div class="diff-card__body">
+                <div class="diff-card__counter">02 / 04</div>
+                <h4>Trained in the Science of&nbsp;Learning</h4>
+                <p>Left a senior engineering career to earn a Master's in Behavioral Sciences at UPenn &mdash; studying how students actually learn and what drives motivation. Research-backed coaching, not&nbsp;guesswork.</p>
+              </div>
+            </div>
+          </div>
+          <div class="diff-card">
+            <div class="diff-card__inner">
+              <img class="diff-card__photo" src="assets/Photos/Open House_Aug2024-5.jpg" alt="Jerry helping students write code on laptops">
+              <div class="diff-card__body">
+                <div class="diff-card__counter">03 / 04</div>
+                <h4>Built Real Software at Top&nbsp;Companies</h4>
+                <p>As a senior engineer at Robinhood and Facebook, Jerry shipped production code used by hundreds of millions. Your student learns from someone who's done the work they aspire to&nbsp;do.</p>
+              </div>
+            </div>
+          </div>
+          <div class="diff-card">
+            <div class="diff-card__inner">
+              <img class="diff-card__photo" src="assets/Photos/Robotics Class_July2024-26.jpg" alt="Jerry teaching students hands-on with a robotics project">
+              <div class="diff-card__body">
+                <div class="diff-card__counter">04 / 04</div>
+                <h4>Rooted in the Local Math&nbsp;Community</h4>
+                <p>Also serves as the volunteer MATHCOUNTS coach at Harvest Park Middle School in Pleasanton &mdash; a program with 9 Diablo Chapter championships in 10 years &mdash; and coordinates the chapter competition for Pleasanton USD.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        </div>
+        <div class="diff-dots" id="diffDots">
+          <button class="diff-dot active" data-index="0"></button>
+          <button class="diff-dot" data-index="1"></button>
+          <button class="diff-dot" data-index="2"></button>
+          <button class="diff-dot" data-index="3"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== MEET JERRY ========== -->
+  <section class="jerry-story" id="jerry">
+    <div class="container">
+      <div class="jerry-story__inner reveal">
+        <div>
+          <div class="jerry-story__photo-stack">
+            <img src="assets/Photos/Jerry portrait.png" alt="Jerry Li portrait">
+            <img src="assets/Photos/Open House_Aug2024-7.jpg" alt="Jerry speaking with parents and community members">
+          </div>
+          <div class="jerry-story__mathcounts" style="margin-top:48px;">
+            <p><strong>You might already know him:</strong> If your student attends a Pleasanton middle school, there's a good chance they've crossed paths with Jerry. He volunteers as the MATHCOUNTS coach at Harvest Park Middle School every Thursday and helps coordinate the Diablo Chapter competition across Pleasanton USD. The program has won 9 chapter championships in 10&nbsp;years.</p>
+          </div>
+        </div>
+        <div>
+          <div class="label label--navy">Meet Your Coach</div>
+          <h2>Jerry Li</h2>
+          <p class="subtitle" style="margin:8px 0 24px;">From Robinhood Engineer to Your Student's STEM&nbsp;Mentor</p>
+
+          <p>Jerry was a senior software engineer at Robinhood and Facebook. He competed at the ICPC World Finals &mdash; the pinnacle of collegiate programming, where fewer than 120 teams qualify globally. He's a 5-time AIME qualifier, a USA(J)MO qualifier, and reached USACO Gold. He's won Science Olympiad medals, hackathons, and semifinaled in Physics and Chemistry Olympiads.</p>
+
+          <p>But here's what makes Jerry different from every other qualified STEM tutor: <strong>he left all of it to study how people learn.</strong> He earned a Master's in Behavioral Sciences at UPenn because he wanted to understand what actually drives student motivation, persistence, and breakthrough. His coaching isn't just expert knowledge delivered well &mdash; it's built on research about how students internalize concepts, build confidence, and push past&nbsp;plateaus.</p>
+
+          <p>The result: students who don't just learn to code, but learn to compete, problem-solve under pressure, and build the kind of portfolio that makes admissions officers sit&nbsp;up.</p>
+
+          <div class="jerry-story__credentials">
+            <span class="credential-tag">ICPC World Finalist</span>
+            <span class="credential-tag">5x AIME Qualifier</span>
+            <span class="credential-tag">USA(J)MO Qualifier</span>
+            <span class="credential-tag">USACO Gold</span>
+            <span class="credential-tag">UCLA CS &middot; UPenn M.S.</span>
+            <span class="credential-tag">Ex-Robinhood &middot; Ex-Facebook</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== DIFFERENTIATION TABLE ========== -->
+  <section class="section section--ivory">
+    <div class="container">
+      <div class="text-center mb-48 reveal">
+        <div class="label label--navy" style="justify-content:center;">At a Glance</div>
+        <h2>What you're actually getting.</h2>
+      </div>
+
+      <div class="split split--55-45 reveal">
+        <div>
+          <table style="width:100%; border-collapse:collapse; font-size:16px;">
+            <thead>
+              <tr>
+                <th style="text-align:left; padding:16px 20px; background:var(--navy); color:var(--white); font-family:var(--font-sans); font-size:13px; font-weight:600; letter-spacing:1.5px; text-transform:uppercase;">What You Get</th>
+                <th style="text-align:left; padding:16px 20px; background:var(--navy); color:var(--gold); font-family:var(--font-sans); font-size:13px; font-weight:600; letter-spacing:1.5px; text-transform:uppercase;">The Details</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom:1px solid var(--mist);">
+                <td style="padding:16px 20px; font-weight:600; color:var(--navy);">Your coach's background</td>
+                <td style="padding:16px 20px; color:var(--slate);">ICPC World Finalist, ex-Facebook/Robinhood senior engineer, UPenn M.S. in learning science</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--mist); background:var(--white);">
+                <td style="padding:16px 20px; font-weight:600; color:var(--navy);">Weekly 1-on-1 coaching</td>
+                <td style="padding:16px 20px; color:var(--slate);">30-minute private sessions &mdash; personalized curriculum, competition strategy, progress tracking</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--mist);">
+                <td style="padding:16px 20px; font-weight:600; color:var(--navy);">Weekly lab sessions</td>
+                <td style="padding:16px 20px; color:var(--slate);">1.5-hour guided sessions with peers &mdash; collaborative problem-solving and project work</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--mist); background:var(--white);">
+                <td style="padding:16px 20px; font-weight:600; color:var(--navy);">Cohort size</td>
+                <td style="padding:16px 20px; color:var(--slate);">Maximum 10 students &mdash; real attention, not a lecture hall</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--mist);">
+                <td style="padding:16px 20px; font-weight:600; color:var(--navy);">Competition prep</td>
+                <td style="padding:16px 20px; color:var(--slate);">USACO, AIME/AMC, Congressional App Challenge, Science Fairs, Science Olympiad</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--mist); background:var(--white);">
+                <td style="padding:16px 20px; font-weight:600; color:var(--navy);">Portfolio projects</td>
+                <td style="padding:16px 20px; color:var(--slate);">Every student builds real projects in their track &mdash; ready for competitions and college apps</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--mist);">
+                <td style="padding:16px 20px; font-weight:600; color:var(--navy);">Beyond-the-classroom skills</td>
+                <td style="padding:16px 20px; color:var(--slate);">Time management, presentation, competition strategy, research methodology, teamwork</td>
+              </tr>
+              <tr style="background:var(--white);">
+                <td style="padding:16px 20px; font-weight:600; color:var(--navy);">Online access</td>
+                <td style="padding:16px 20px; color:var(--slate);">Ask questions anytime &mdash; Jerry responds outside of sessions too</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="padding-left:24px;">
+          <blockquote class="pull-quote" style="margin-top:0;">
+            "Most STEM programs hire college students or part-time tutors. Jerry is an ICPC World Finalist who left Big Tech because he wanted to teach. That's a fundamentally different kind of&nbsp;mentor."
+          </blockquote>
+          <div style="margin-top:40px;">
+            <p style="font-size:14px; font-weight:600; letter-spacing:1.5px; text-transform:uppercase; color:var(--gold); margin-bottom:16px;">Tracks Available</p>
+            <ul class="check-list" style="grid-template-columns:1fr;">
+              <li>Data Science &amp; AI</li>
+              <li>Web &amp; App Development</li>
+              <li>Programming &amp; Competitive Math</li>
+              <li>Robotics</li>
+              <li>Game Design</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== TWO PATHWAYS ========== -->
+  <section class="section section--white">
+    <div class="container">
+      <div class="text-center mb-48 reveal">
+        <div class="label label--navy" style="justify-content:center;">Choose Your Path</div>
+        <h2>Two pathways, one&nbsp;destination.</h2>
+        <p class="subtitle mx-auto" style="max-width:560px; margin-top:12px;">Whether your student is exploring interests or ready to compete, there's a structured path designed for them. Grades&nbsp;7&ndash;11.</p>
+      </div>
+
+      <div class="pathway-cards reveal">
+        <div class="pathway-card">
+          <div class="pathway-card__label">Exploration</div>
+          <div class="pathway-card__title">STEM Discovery Lab</div>
+          <div class="pathway-card__subtitle">Explore interests and discover your passion</div>
+          <ul>
+            <li>Hands-on projects across multiple STEM domains</li>
+            <li>Build foundational skills in CS, data, robotics</li>
+            <li>Discover what excites you before specializing</li>
+            <li>Prepare for the Competition Lab track</li>
+            <li>Personalized curriculum based on prior experience</li>
+          </ul>
+        </div>
+        <div class="pathway-card">
+          <div class="pathway-card__label">Competition</div>
+          <div class="pathway-card__title">STEM Competition Lab</div>
+          <div class="pathway-card__subtitle">Master the skills for competitive success</div>
+          <ul>
+            <li>Specialize in 1&ndash;2 STEM pathways</li>
+            <li>Build award-winning portfolio projects</li>
+            <li>Train for USACO, AMC/AIME, Science Fairs</li>
+            <li>Stand out in college applications</li>
+            <li>Competition strategy and performance coaching</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Logistics -->
+      <div class="logistics reveal">
+        <div class="logistics__item">
+          <div class="logistics__icon">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div class="logistics__label">Where</div>
+          <div class="logistics__value">
+            <strong>San Ramon</strong>
+            3001 Bishop Dr<br>
+            Hybrid in-person/online
+          </div>
+        </div>
+        <div class="logistics__item">
+          <div class="logistics__icon">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <div class="logistics__label">When</div>
+          <div class="logistics__value">
+            <strong>Weekly</strong>
+            30-min private coaching<br>
+            1.5-hr lab sessions
+          </div>
+        </div>
+        <div class="logistics__item">
+          <div class="logistics__icon">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <div class="logistics__label">Tuition</div>
+          <div class="logistics__value">
+            <strong>$395/month</strong>
+            Try your first month<br>
+            for $195
+          </div>
+        </div>
+        <div class="logistics__item">
+          <div class="logistics__icon">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+          </div>
+          <div class="logistics__label">Guarantee</div>
+          <div class="logistics__value">
+            <strong>Risk-Free</strong>
+            Full refund within<br>
+            the first 2 weeks
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center reveal">
+        <a href="get-started.html" class="btn btn--gold">Schedule a Free Consultation</a>
+        <p style="margin-top:16px; font-size:15px; color:var(--slate);">Or text/email Jerry directly: <a href="mailto:jerry@thelearninglab.space" style="color:var(--gold); font-weight:500;">jerry@thelearninglab.space</a> &middot; <a href="tel:+12674656077" style="color:var(--gold); font-weight:500;">(267) 465-6077</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== OUTCOMES ========== -->
+  <section class="section section--dark">
+    <div class="container">
+      <div class="text-center mb-48 reveal">
+        <div class="label label--gold" style="justify-content:center;">Student Outcomes</div>
+        <h2 style="color:var(--white);">What our students have&nbsp;achieved.</h2>
+        <p class="subtitle mx-auto" style="max-width:560px; color:rgba(255,255,255,0.6); margin-top:12px;">Competition wins, research projects, and portfolio work that opens&nbsp;doors.</p>
+      </div>
+
+      <div class="outcomes-split reveal">
+        <div>
+          <div class="outcome-list">
+            <div class="outcome-item">
+              <svg class="icon-svg icon-svg--sm" style="color:var(--gold); margin-top:2px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              <span class="outcome-text"><strong>USACO Silver &amp; Gold</strong> qualifiers</span>
+            </div>
+            <div class="outcome-item">
+              <svg class="icon-svg icon-svg--sm" style="color:var(--gold); margin-top:2px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              <span class="outcome-text"><strong>Congressional App Challenge</strong> winners</span>
+            </div>
+            <div class="outcome-item">
+              <svg class="icon-svg icon-svg--sm" style="color:var(--gold); margin-top:2px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              <span class="outcome-text"><strong>AIME qualifiers</strong> through AMC pathway</span>
+            </div>
+            <div class="outcome-item">
+              <svg class="icon-svg icon-svg--sm" style="color:var(--gold); margin-top:2px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              <span class="outcome-text"><strong>Regional Science Fair</strong> medalists</span>
+            </div>
+            <div class="outcome-item">
+              <svg class="icon-svg icon-svg--sm" style="color:var(--gold); margin-top:2px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              <span class="outcome-text"><strong>Science Olympiad</strong> medalists</span>
+            </div>
+            <div class="outcome-item">
+              <svg class="icon-svg icon-svg--sm" style="color:var(--gold); margin-top:2px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              <span class="outcome-text"><strong>Research presented at UC Berkeley</strong></span>
+            </div>
+            <div class="outcome-item">
+              <svg class="icon-svg icon-svg--sm" style="color:var(--gold); margin-top:2px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              <span class="outcome-text">Portfolio projects in <strong>React, Python, data science, robotics</strong></span>
+            </div>
+            <div class="outcome-item">
+              <svg class="icon-svg icon-svg--sm" style="color:var(--gold); margin-top:2px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              <span class="outcome-text">Summer program acceptances at <strong>Stanford, MIT, UC Berkeley</strong></span>
+            </div>
+          </div>
+          <div style="margin-top:32px;">
+            <a href="results.html" class="text-link text-link--gold">See all results &amp; student outcomes</a>
+          </div>
+        </div>
+        <img class="outcomes-photo" src="assets/Photos/Open House_Aug2024-20.jpg" alt="Learning Lab STEM students presenting their projects and receiving awards">
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FINAL CTA ========== -->
+  <section class="full-cta" style="background-image:url('assets/Photos/TLL Bday_Mar15-37.jpg');">
+    <div class="full-cta__overlay"></div>
+    <div class="full-cta__content">
+      <h2>10 spots. One coach who's been&nbsp;there.</h2>
+      <p>Schedule a free 30-minute consultation. We'll learn about your student, discuss where they are, and share exactly how Jerry can help &mdash; with no pressure and no&nbsp;commitment.</p>
+      <div class="btn-group" style="justify-content:center;">
+        <a href="get-started.html" class="btn btn--gold">Schedule a Free Consultation</a>
+        <a href="sms:+12674656077" class="btn btn--outline-white">Text Us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__brand">THE LEARNING LAB</div>
+          <p class="footer__tagline">Premier Student Mentorship<br>in the Tri-Valley</p>
+          <div class="footer__contact">
+            <a href="mailto:info@thelearninglab.space">info@thelearninglab.space</a><br>
+            <a href="tel:+12674656077">(267) 465-6077</a><br>
+            San Ramon, CA
+          </div>
+        </div>
+        <div>
+          <div class="footer__heading">Programs</div>
+          <ul class="footer__links">
+            <li><a href="stem-accelerator.html">STEM Accelerator</a></li>
+            <li><a href="programs.html#counseling">College Counseling</a></li>
+            <li><a href="programs.html#application">College Application</a></li>
+            <li><a href="programs.html#studyhall">Study Hall</a></li>
+            <li><a href="programs.html#summer">Summer Programs</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__heading">Company</div>
+          <ul class="footer__links">
+            <li><a href="results.html">Results</a></li>
+            <li><a href="our-story.html">Our Story</a></li>
+            <li><a href="get-started.html">Get Started</a></li>
+            <li><a href="index.html#events">Events</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>&copy; 2026 The Learning Lab. All rights reserved.</span>
+        <div class="footer__lang">
+          <a href="#" class="active">EN</a>
+          <a href="#">中文</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== THEME TOGGLE ========== -->
+  <div class="theme-toggle" id="themeToggle">
+    <button class="theme-toggle__btn active" data-theme="default">Professional</button>
+    <button class="theme-toggle__btn" data-theme="brochure">Whimsical</button>
+  </div>
+
+  <script src="main.js"></script>
+  <script>
+    // Theme toggle
+    const toggle = document.getElementById('themeToggle');
+    if (toggle) {
+      const buttons = toggle.querySelectorAll('.theme-toggle__btn');
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          buttons.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          if (btn.dataset.theme === 'brochure') {
+            document.body.classList.add('brochure-mode');
+          } else {
+            document.body.classList.remove('brochure-mode');
+          }
+        });
+      });
+    }
+
+    // Diff carousel
+    const diffCarousel = document.getElementById('diffCarousel');
+    if (diffCarousel) {
+      const cards = diffCarousel.querySelectorAll('.diff-card');
+      const dots = diffCarousel.querySelectorAll('.diff-dot');
+      const track = document.getElementById('diffTrack');
+      const counters = diffCarousel.querySelectorAll('.diff-card__counter');
+      let current = 0;
+      let autoplayInterval;
+
+      const goTo = (index) => {
+        current = ((index % cards.length) + cards.length) % cards.length;
+        track.style.transform = 'translateX(' + (-current * 100) + '%)';
+        cards.forEach((c, i) => c.classList.toggle('active', i === current));
+        dots.forEach((d, i) => d.classList.toggle('active', i === current));
+      };
+
+      document.getElementById('diffPrev').addEventListener('click', () => {
+        clearInterval(autoplayInterval);
+        goTo(current - 1);
+        startAutoplay();
+      });
+
+      document.getElementById('diffNext').addEventListener('click', () => {
+        clearInterval(autoplayInterval);
+        goTo(current + 1);
+        startAutoplay();
+      });
+
+      dots.forEach(dot => {
+        dot.addEventListener('click', () => {
+          clearInterval(autoplayInterval);
+          goTo(parseInt(dot.dataset.index));
+          startAutoplay();
+        });
+      });
+
+      const startAutoplay = () => {
+        autoplayInterval = setInterval(() => goTo(current + 1), 5000);
+      };
+
+      // Swipe support
+      let touchStartX = 0;
+      diffCarousel.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; }, { passive: true });
+      diffCarousel.addEventListener('touchend', (e) => {
+        const diff = touchStartX - e.changedTouches[0].clientX;
+        if (Math.abs(diff) > 50) {
+          clearInterval(autoplayInterval);
+          goTo(diff > 0 ? current + 1 : current - 1);
+          startAutoplay();
+        }
+      }, { passive: true });
+
+      startAutoplay();
+    }
+  </script>
+</body>
+</html>
